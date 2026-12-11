@@ -1,6 +1,9 @@
 {
-  "name": "dj-editor",
+  "name": "dj-text-editor",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Framework-agnostic, dynamically configurable rich text editor for React, Next.js, Angular, and any web framework",
   "type": "module",
   "main": "./dist/dj-editor.cjs",
@@ -38,7 +41,8 @@
     "build": "vite build && tsc --emitDeclarationOnly",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
     "rich-text-editor",

@@ -1,4 +1,4 @@
-# dj-editor
+# dj-text-editor
 
 A lightweight, zero-runtime-dependency, **framework-agnostic** rich text editor library that works seamlessly in **React**, **Next.js**, **Angular**, **Vue**, **Svelte**, and **Vanilla JS/TS**.
 
@@ -8,10 +8,10 @@ Everything is dynamically configurable at initialization and at runtime—editor
 
 - **Framework-Agnostic Core + Web Component (`<dj-editor>`)**: Shadow DOM encapsulation with zero style conflicts.
 - **First-Class Framework Exports**:
-  - `dj-editor` — Core `DJEditor` class & `createEditor` helper
-  - `dj-editor/web-component` — `<dj-editor>` Custom Element
-  - `dj-editor/react` — `DJEditorReact` component (SSR-safe `'use client'` for Next.js App Router)
-  - `dj-editor/angular` — `<dj-editor>` registration + `createAngularEditorAdapter` (`ControlValueAccessor` compatible)
+  - `dj-text-editor` — Core `DJEditor` class & `createEditor` helper
+  - `dj-text-editor/web-component` — `<dj-editor>` Custom Element
+  - `dj-text-editor/react` — `DJEditorReact` component (SSR-safe `'use client'` for Next.js App Router)
+  - `dj-text-editor/angular` — `<dj-editor>` registration + `createAngularEditorAdapter` (`ControlValueAccessor` compatible)
 - **Dynamic Everything at Runtime**:
   - `editor.setHeight('400px')` / `editor.updateConfig({ height, minHeight, maxHeight, resizable })`
   - `editor.setFontSize('18px')` / `editor.setFontFamily(...)` / `fontSizeOptions`
@@ -46,7 +46,7 @@ npm run build
 ### 1. Vanilla JS / TypeScript
 
 ```ts
-import { DJEditor } from 'dj-editor';
+import { DJEditor } from 'dj-text-editor';
 
 const editor = new DJEditor(document.getElementById('editor')!, {
   height: 300,
@@ -70,7 +70,7 @@ editor.setTheme('dark', { accentColor: '#60a5fa' });
 ```tsx
 'use client';
 import { useState } from 'react';
-import { DJEditorReact } from 'dj-editor/react';
+import { DJEditorReact } from 'dj-text-editor/react';
 
 export function MyEditor() {
   const [html, setHtml] = useState('<p>Hello Next.js!</p>');
@@ -95,7 +95,7 @@ export function MyEditor() {
 ```ts
 // app.component.ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import 'dj-editor/angular';
+import 'dj-text-editor/angular';
 
 @Component({
   selector: 'app-root',
@@ -127,7 +127,7 @@ export class AppComponent {
 
 ```html
 <script type="module">
-  import 'dj-editor/web-component';
+  import 'dj-text-editor/web-component';
 </script>
 
 <dj-editor
@@ -138,6 +138,3 @@ export class AppComponent {
   placeholder="Write something..."
 ></dj-editor>
 ```
-# dj-editor
-# dj-editor
-# dj-editor
